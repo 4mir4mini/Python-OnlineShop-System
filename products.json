@@ -1,1 +1,26 @@
-[{"id": 1, "name": "Laptop", "price": 25000000, "quantity": 5}, {"id": 2, "name": "Phone", "price": 25000000, "quantity": 5}, {"id": 3, "name": "AirPods", "price": 25000000, "quantity": 5}, {"id": 4, "name": "Headphones", "price": 25000000, "quantity": 5}, {"id": 5, "name": "IPhone 17", "price": 10000000000, "quantity": 2}]
+[
+    {
+        "id": 1,
+        "name": "Laptop",
+        "price": 25000000,
+        "quantity": 5
+    },
+    {
+        "id": 2,
+        "name": "Phone",
+        "price": 25000000,
+        "quantity": 5
+    },
+    {
+        "id": 3,
+        "name": "AirPods",
+        "price": 25000000,
+        "quantity": 5
+    },
+    {
+        "id": 4,
+        "name": "Headphones",
+        "price": 25000000,
+        "quantity": 5
+    }
+]

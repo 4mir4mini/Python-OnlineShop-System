@@ -37,7 +37,7 @@ while True:
                     product_price = int(input("Enter product price: "))
                     product_quantity = int(input("Enter product quantity: "))
 
-                    if product_quantity <= 0 or product_price <= 0:
+                    if product_quantity < 0 or product_price <= 0:
                         print("Mojodi Ya Qeymat Namotabar Ast")
                         continue
 
@@ -60,10 +60,75 @@ while True:
                     products.append(new_product)
 
                     with open("products.json", "w") as f:
-                        json.dump(products, f)
-                        
-                    print(products)
+                        json.dump(products, f, indent=4)
 
+                    print(products)
+                elif admin_choice == "3":
+                    with open("products.json", "r") as file:
+                        products = json.load(file)
+
+                    product_choose_id = int(input("Enter Product Id: "))
+
+
+                    found = False
+                    for product_ids in products:
+                        if product_ids['id'] == product_choose_id:
+                            products.remove(product_ids)
+                            found = True
+                            break
+
+                    if found:
+                        with open("products.json", "w") as f:
+                            json.dump(products, f, indent=4)
+
+                        print("Your Product  Deleted")
+                elif admin_choice == "4":
+                    with open("products.json", "r") as file:
+                        products = json.load(file)
+
+                    found = False
+                    product_id = int(input("Enter Your Product ID: "))
+
+                    for pr_id in products:
+                        if pr_id['id'] == product_id:
+                            found = True
+                            while True: 
+                                print('1. Update Name\n2. Update Price\n3. Update Quantity\n 0. Back')
+                                edit_choice = input("Enter your choice: ")
+
+                                if edit_choice == "1":
+                                    choose_name = input("Enter Product New Name: ")
+                                    pr_id["name"] = choose_name
+
+                                    with open("products.json", "w") as f:
+                                        json.dump(products, f, indent=4)
+                                elif edit_choice == "2":
+                                    choose_price = int(input("Enter Product New Price: "))
+                                    if choose_price > 0:
+                                        pr_id["price"] = choose_price
+
+                                        with open("products.json", "w") as f:
+                                            json.dump(products, f, indent=4)
+                                    else:
+                                        print("Price Bayad Az 0 Bishtar Bashad !")
+                                elif edit_choice == "3":
+                                    choose_quantity = int(input("Enter Product New Quantity: "))
+                                    if choose_quantity >= 0:
+                                        pr_id["quantity"] = choose_quantity
+
+                                        with open("products.json", "w") as f:
+                                            json.dump(products, f, indent=4)
+                                    else:
+                                        print("Mojodi Bayad 0 Ya Bishtar Bashad !")
+                                elif edit_choice == "0":
+                                    break
+                                else:
+                                    print("Invalid Choice !")
+                            break
+
+                    if not found:
+                        print("Product not found !")
+                elif admin_choice == "5":
         else:
             print("Username or password is incorrect")
             
