@@ -21,6 +21,48 @@ while True:
 
                 if admin_choice == "0":
                     break
+                elif admin_choice == "1":
+                    with open("products.json", "r") as file:
+                        products = json.load(file)
+
+                    for product in products:
+                        print(f"ID: {product['id']}\nName: {product['name']}\nPrice: {product['price']}\nQuantity: {product['quantity']}")
+                        print('-----------------------')
+                elif admin_choice == "2":
+                    with open("products.json", "r") as file:
+                        products = json.load(file)
+
+                    previos_product = []
+                    product_name = input("Enter product name: ")
+                    product_price = int(input("Enter product price: "))
+                    product_quantity = int(input("Enter product quantity: "))
+
+                    if product_quantity <= 0 or product_price <= 0:
+                        print("Mojodi Ya Qeymat Namotabar Ast")
+                        continue
+
+
+                    for ids in products:
+                        previos_product.append(ids['id'])
+
+                    if not previos_product:
+                        product_id = 1
+                    else:
+                        product_id = max(previos_product) + 1
+
+                    new_product = {
+                        "id": product_id,
+                        "name": product_name,
+                        "price": product_price,
+                        "quantity": product_quantity
+                    }
+
+                    products.append(new_product)
+
+                    with open("products.json", "w") as f:
+                        json.dump(products, f)
+                        
+                    print(products)
 
         else:
             print("Username or password is incorrect")
