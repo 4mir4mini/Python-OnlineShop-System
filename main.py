@@ -236,6 +236,51 @@ while True:
                                     for mahsol in products:
                                         print(f'ID: {mahsol["id"]}\nName: {mahsol["name"]}\nPrice: {mahsol["price"]}\nTedad: {mahsol["quantity"]}')
                                         print('-----------------')
+                            elif us_choice == "2":
+                                with open("products.json", "r") as file:
+                                    products = json.load(file)
+
+                                pro_id = int(input("Enter Product Id: "))
+                                found = False
+                                if products:
+                                    for pro in products:
+                                        if pro_id == pro['id']:
+                                            found = True
+                                            break
+                                    if found:
+                                        pro_tedad = int(input("Tedad Mahsol Mored Nazar Ro Vared Konid : "))
+
+                                        if 0 < pro_tedad <= pro["quantity"]:
+                                            cart_found = False
+
+                                            for carts in cart:
+                                                if carts["id"] == pro["id"]:
+                                                    cart_found = True
+                                                    break
+
+                                            if cart_found:
+                                                total_quantity = carts['quantity'] + pro_tedad
+                                                if total_quantity <= pro['quantity']:
+                                                    carts['quantity'] = total_quantity
+                                                    print("Mahsol Ba Movafaghyat Ezafe Shod")
+                                                else:
+                                                    print("Na Mojod")
+                                            else:
+                                                cart_product = {
+                                                    "id": pro["id"],
+                                                    "name": pro["name"],
+                                                    "price": pro["price"],
+                                                    "quantity": pro_tedad
+                                                }
+
+                                                cart.append(cart_product)
+                                        else:
+                                            print("In Meghdar Mojod Nist")
+                                    else:
+                                        print("Mahsol Peyda Nashod")
+                                else:
+                                    print("Mahsoli Mojod Nist")
+                            
                             elif us_choice == "0":
                                 break
                     else:
