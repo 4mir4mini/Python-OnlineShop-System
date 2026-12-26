@@ -204,7 +204,44 @@ while True:
                 else:
                     print("Username va password nabayad khali bashe")
                     continue
+            elif user_choice == "2":
+                with open("users.json", "r") as file:
+                    users = json.load(file)
 
+                login_username = input("Enter username: ").strip()
+                login_password = input("Enter password: ")
+
+                if login_username and login_password.strip():
+                    found = False
+                    current_user = {}
+                    for user in users:
+                        if user["username"] == login_username and user["password"] == login_password:
+                            found = True
+                            current_user = user
+                            break
+
+                    if found:
+                        cart = []
+                        while True:
+                            print("Ba Online Shop Khosh Omadid !")
+                            print("1. Show Products\n2. Add To Cart\n3. Show Cart\n4. Remove From Cart\n5. Checkout\n6. Purchase History\n0. Logout")
+                            us_choice = input('Enter Your Choice: ')
+                            if us_choice == "1":
+                                with open("products.json", "r") as file:
+                                    products = json.load(file)
+
+                                if not products:
+                                    print("Mahsoli Vojod Nadare")
+                                else:
+                                    for mahsol in products:
+                                        print(f'ID: {mahsol["id"]}\nName: {mahsol["name"]}\nPrice: {mahsol["price"]}\nTedad: {mahsol["quantity"]}')
+                                        print('-----------------')
+                            elif us_choice == "0":
+                                break
+                    else:
+                        print("Username Ya Password Eshtebah Ast Ya Vojod Nadarad")
+                else:
+                    print("Username Ya Password Nemitavanad Khali Bashad")
             elif user_choice == "0":
                 break
 
