@@ -129,6 +129,16 @@ while True:
                     if not found:
                         print("Product not found !")
                 elif admin_choice == "5":
+                    with open("users.json", "r") as file:
+                        users = json.load(file)
+
+                    if not users:
+                        print("No User Found")
+                    else:
+                        for user in users:
+                            print(f"ID: {user['id']}\nUsername: {user['username']}")
+                            print("-------------")
+                    
         else:
             print("Username or password is incorrect")
             
