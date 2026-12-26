@@ -138,13 +138,28 @@ while True:
                         for user in users:
                             print(f"ID: {user['id']}\nUsername: {user['username']}")
                             print("-------------")
-                    
+                elif admin_choice == "6":
+                    with open("purchases.json", "r") as file:
+                        purchases = json.load(file)
+
+                    if not purchases:
+                        print("No Purchases Found")
+                    else:
+                        for kharid in purchases:
+                            print(f'ID: {kharid["id"]}, User_ID: {kharid["user_id"]}')
+                            for product in kharid["products"]:
+                                print(f'Product Name: {product["name"]}\nProduct Price: {product["price"]}\nProduct Quantity: {product["quantity"]}')
+                                print('-------------------------')
+                            print(f'Total Price: {kharid["total_price"]}\n')
+                elif admin_choice == "0":
+                    print("Az Panel Admin Kharej Shodid")
+                    break
         else:
             print("Username or password is incorrect")
             
-    elif choice == "2":
-        print("Welcome To User Panel")
-        break
+
+
+
     elif choice == "0":
         print("Exit")
         break
